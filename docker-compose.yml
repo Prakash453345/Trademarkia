@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  semantic-search:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist ChromaDB data and trained models between restarts
+      - ./embeddings:/app/embeddings
+      - ./models:/app/models
+    environment:
+      - SIMILARITY_THRESHOLD=0.85
+      - CHROMA_DB_PATH=./embeddings/chroma_db
+      - CLUSTERER_MODEL_PATH=./models/clusterer.pkl
+      - TOP_K_RESULTS=10
+    restart: unless-stopped

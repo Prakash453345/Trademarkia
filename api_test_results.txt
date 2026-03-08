@@ -1,0 +1,43 @@
+--- Health Check ---
+{
+  "status": "ok",
+  "cache_entries": 0,
+  "vector_store_documents": 18684
+}
+
+--- POST /query (Miss) ---
+Status: 200
+Cache Hit: False
+Dominant Cluster: 2
+Results length: 10
+
+--- GET /cache/stats ---
+{
+  "total_entries": 1,
+  "hit_count": 0,
+  "miss_count": 1,
+  "hit_rate": 0.0,
+  "entries_per_cluster": {
+    "2": 1
+  }
+}
+
+--- POST /query (Hit) ---
+Status: 200
+Cache Hit: True
+Similarity: 0.8769
+
+--- DELETE /cache ---
+{
+  "message": "Cache cleared",
+  "entries_removed": 1
+}
+
+--- GET /cache/stats ---
+{
+  "total_entries": 0,
+  "hit_count": 0,
+  "miss_count": 0,
+  "hit_rate": 0.0,
+  "entries_per_cluster": {}
+}

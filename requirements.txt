@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sentence-transformers
+chromadb
+scikit-learn
+pandas
+numpy
+matplotlib
+seaborn
+pytest
+httpx
+python-dotenv
+pydantic
